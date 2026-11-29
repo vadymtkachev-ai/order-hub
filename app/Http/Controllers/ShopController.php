@@ -7,10 +7,10 @@ namespace App\Http\Controllers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use App\Models\Shop;
 use App\Enums\ShopStatus;
+use App\Http\Requests\ShopRequest;
 
 class ShopController extends Controller
 {
@@ -25,19 +25,14 @@ class ShopController extends Controller
         return view('shops.index', ['shops' => $shops]);
     }
 
-    public function create(Request $request)
+    public function create(): View
     {
         return view('shops.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(ShopRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:255', Rule::unique('shops', 'url')],
-            'status' => ['required', Rule::enum(ShopStatus::class)],
-        ]);
-
+        $validated = $request->validated();
 
         Shop::create($validated);
 
@@ -49,13 +44,9 @@ class ShopController extends Controller
         return view('shops.edit', compact('shop'));
     }
 
-    public function update(Request $request, Shop $shop): RedirectResponse
+    public function update(ShopRequest $request, Shop $shop): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:255', Rule::unique('shops', 'url')->ignore($shop)],
-            'status' => ['required', Rule::enum(ShopStatus::class)],
-        ]);
+        $validated = $request->validated();
 
         $shop->update($validated);
 

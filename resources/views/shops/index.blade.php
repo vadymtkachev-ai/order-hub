@@ -6,6 +6,9 @@
         <a href="{{route('shops.create')}}">Add shop</a><br>
     </p>
     <p>
+        <a href="{{route('orders.index')}}">To orders</a>
+    </p>
+    <p>
         Filter:
         <a href="{{route('shops.index')}}">All</a>&nbsp;
         @foreach(\App\Enums\ShopStatus::cases() as $case)

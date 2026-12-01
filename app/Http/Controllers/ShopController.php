@@ -19,6 +19,7 @@ class ShopController extends Controller
         $status = $request->enum('status', ShopStatus::class);
 
         $shops = Shop::query()
+            ->withCount('orders')
             ->when($status, fn(Builder $query) => $query->where('status', $status))
             ->get();
 

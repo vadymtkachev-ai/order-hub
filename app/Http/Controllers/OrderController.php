@@ -17,6 +17,7 @@ class OrderController extends Controller
         $status = $request->enum('status', OrderStatus::class);
 
         $orders = Order::query()
+            ->with('shop')
             ->when($status, fn(Builder $query) => $query->where('status', $status))
             ->latest('ordered_at')
             ->paginate(25)->withQueryString();

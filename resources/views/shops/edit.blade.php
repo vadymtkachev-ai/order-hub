@@ -1,44 +1,21 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Edit shop</h2>
+    <h1 class="text-2xl font-bold mb-4 text-gray-700">Edit shop</h1>
 
-    <p>
-        <a href="{{route('shops.index')}}">Back to shop</a>
-    </p>
+    <div class="mb-4">
+        <a class="rounded px-3 py-1 text-sm bg-gray-200 hover:bg-gray-300" href="{{route('shops.index')}}">Back</a>
+    </div>
 
     <form method="POST" action="{{ route('shops.update', $shop) }}">
         @csrf
         @method('PUT')
 
-        @if ($errors->any())
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li><span style="color:red;">{{ $error }}</span></li>
-                @endforeach
-            </ul>
-        @endif
+        @include('partials._shop-form')
 
-        <p>
-            <label for="name"><strong>NAME:</strong></label>
-            <input type="text" id="name" name="name" value="{{old('name', $shop->name)}}">
-        </p>
-
-        <p>
-            <label for="url"><strong>URL:</strong></label>
-            <input type="url" id="url" name="url" value="{{old('url', $shop->url)}}">
-        </p>
-
-        <p>
-            <label for="status"><strong>Status</strong></label>
-            <select id="status" name="status">
-                @foreach(App\Enums\ShopStatus::cases() as $case)
-                    <option
-                        value="{{$case->value}}" @selected(old('status', $shop->status->value) === $case->value)>{{$case->label()}}</option>
-                @endforeach
-            </select>
-        </p>
-
-        <button type="submit">UPDATE</button>
+        <button
+            class="rounded px-4 py-2 mt-8 border bg-blue-600 text-white hover:bg-blue-700 border-gray-600 cursor-pointer"
+            type="submit">Update
+        </button>
     </form>
 @endsection

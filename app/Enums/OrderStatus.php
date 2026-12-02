@@ -20,4 +20,14 @@ enum OrderStatus: string
             self::Cancelled => __('Cancelled'),
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Pending => 'text-orange-600',
+            self::Processing => 'text-amber-600',
+            self::Completed => 'text-green-600',
+            self::Cancelled => 'text-red-600',
+        };
+    }
 }

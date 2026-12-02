@@ -3,47 +3,64 @@
 @use(App\Enums\ShopStatus)
 
 @section('content')
-    <h1>Order Hub</h1>
-    <p>
-        <a href="{{route('shops.create')}}">Add shop -></a><br>
-    </p>
-    <p>
-        <a href="{{route('orders.index')}}">To orders -></a>
-    </p>
+    <div class="flex items-center gap-4 justify-between mb-4">
+        <h1 class="text-2xl font-bold">Shops</h1>
+        <a class="rounded px-2 py-1 text-sm border border-gray-300 bg-blue-600 text-white hover:bg-blue-700" href="{{route('shops.create')}}">Add shop</a>
+    </div>
 
-    <p>
-        Filter by status:
-        <a href="{{route('shops.index')}}">All</a>&nbsp;
+    <div class="flex gap-2 mb-6 items-center">
+        <em>Filter by status:</em>
+        <a @class([
+            'rounded border border-gray-300 px-3 py-1 text-sm',
+            'bg-blue-600 text-white' => !$status,
+            'bg-white text-gray-600 hover:bg-gray-100' => $status,
+        ]) href="{{route('shops.index')}}">All</a>
         @foreach(ShopStatus::cases() as $case)
-            <a href="{{route('shops.index', ['status'=>$case->value])}}">{{$case->label()}}</a>&nbsp;
+            <a @class([
+                'rounded px-3 py-1 text-sm border border-gray-300',
+                'bg-blue-600 text-white' => $status === $case,
+                'bg-white text-gray-600 hover:bg-gray-100' => $status !== $case,
+            ]) href="{{route('shops.index', ['status'=>$case->value])}}">{{$case->label()}}</a>
         @endforeach
-    </p>
+    </div>
 
-    <table>
+    <table class="w-full bg-white rounded shadow-sm">
         <thead>
         <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Url</th>
-            <th>Status</th>
-            <th>Orders</th>
-            <th colspan="2">Actions</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">#</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Name</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Url</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Status</th>
+            <th class="px-4 py-2 text-center text-sm font-semibold text-gray-600 bg-gray-100">Orders</th>
+            <th class="px-4 py-2 text-center text-sm font-semibold text-gray-600 bg-gray-100" colspan="2">Actions</th>
         </tr>
         </thead>
         <tbody>
         @forelse($shops as $shop)
-            <tr>
-                <td>{{$loop->iteration}}</td>
-                <td>{{$shop->name}}</td>
-                <td><a href="{{$shop->url}}" target="_blank" rel="noopener noreferrer">{{$shop->url}}</a></td>
-                <td>{{$shop->status->label()}}</td>
-                <td><a href="{{route('orders.index', ['shop' => $shop->id])}}">{{$shop->orders_count}}</a></td>
-                <td><a href="{{route('shops.edit', $shop)}}">Edit</a></td>
-                <td>
-                    <form method="POST" action="{{ route('shops.destroy', $shop) }}" style="display:inline">
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-2 border-t border-gray-200">{{$loop->iteration}}</td>
+                <td class="px-4 py-2 border-t border-gray-200">{{$shop->name}}</td>
+                <td class="px-4 py-2 border-t border-gray-200"><a class="text-blue-700 hover:text-red-600"
+                                                                  href="{{$shop->url}}" target="_blank"
+                                                                  rel="noopener noreferrer">{{$shop->url}}</a></td>
+                <td class="px-4 py-2 border-t border-gray-200">
+                    <span class="{{$shop->status->color()}}">{{$shop->status->label()}}</span>
+                </td>
+                <td class="px-4 py-2 text-center border-t border-gray-200">
+                    <a class="px-4 py-2 text-blue-700 hover:text-red-600"
+                       href="{{route('orders.index', ['shop' => $shop->id])}}">{{$shop->orders_count}}</a>
+                </td>
+                <td class="px-3 py-2 border-t border-gray-200 text-right text-sm"><a
+                        class="rounded px-4 py-1 border border-gray-300 bg-white hover:bg-gray-100"
+                        href="{{route('shops.edit', $shop)}}">Edit</a></td>
+                <td class="px-4 py-2 border-t border-gray-200">
+                    <form method="POST" action="{{ route('shops.destroy', $shop) }}" class="inline">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('Delete this shop?')">Delete</button>
+                        <button
+                            class="rounded px-4 py-1 border border-gray-300 cursor-pointer text-sm bg-white hover:bg-gray-100"
+                            type="submit" onclick="return confirm('Delete this shop?')">Delete
+                        </button>
                     </form>
                 </td>
             </tr>

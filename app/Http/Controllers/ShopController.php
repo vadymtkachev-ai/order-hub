@@ -23,12 +23,12 @@ class ShopController extends Controller
             ->when($status, fn(Builder $query) => $query->where('status', $status))
             ->get();
 
-        return view('shops.index', ['shops' => $shops]);
+        return view('shops.index', compact('shops', 'status'));
     }
 
     public function create(): View
     {
-        return view('shops.create');
+        return view('shops.create', ['shop' => new Shop()]);
     }
 
     public function store(ShopRequest $request): RedirectResponse

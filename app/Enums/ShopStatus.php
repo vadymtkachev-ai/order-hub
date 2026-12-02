@@ -16,4 +16,12 @@ enum ShopStatus: string
             self::Paused => 'Paused',
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Active => 'text-green-600',
+            self::Paused => 'text-amber-600',
+        };
+    }
 }

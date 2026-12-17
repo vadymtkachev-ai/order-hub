@@ -15,6 +15,8 @@ class LoginController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
             return redirect()
                 ->route('shops.index')
                 ->with('success', 'You are logged in!');
@@ -30,9 +32,12 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-    public function destroy(): RedirectResponse
+    public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()
             ->route('login')

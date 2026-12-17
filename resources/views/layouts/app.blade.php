@@ -8,12 +8,19 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-50 text-gray-900">
-<nav class="bg-white border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex gap-6">
-        <a href="{{ route('shops.index') }}" class="font-semibold hover:text-blue-600">Shops</a>
-        <a href="{{ route('orders.index') }}" class="font-semibold hover:text-blue-600">Orders</a>
-    </div>
-</nav>
+@auth
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex gap-6 items-center">
+            <a href="{{ route('shops.index') }}" class="font-semibold hover:text-blue-600">Shops</a>
+            <a href="{{ route('orders.index') }}" class="font-semibold hover:text-blue-600">Orders</a>
+            <span class="text-sm text-gray-600">User: {{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('login.destroy') }}">
+                @csrf
+                <button type="submit" class="font-semibold hover:text-blue-600 cursor-pointer">Logout</button>
+            </form>
+        </div>
+    </nav>
+@endauth
 
 <main class="max-w-6xl mx-auto px-4 py-6">
     @if (session('success'))

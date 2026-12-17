@@ -15,10 +15,14 @@ class LoginController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
-            return redirect()->route('shops.index');
+            return redirect()
+                ->route('shops.index')
+                ->with('success', 'You are logged in!');
         }
 
-        return back()->withErrors(['email' => 'The provided credentials do not match our records.']);
+        return back()
+            ->withErrors(['email' => 'The provided credentials do not match our records.'])
+            ->onlyInput('email');
     }
 
     public function create(): View
@@ -30,6 +34,8 @@ class LoginController extends Controller
     {
         Auth::logout();
 
-        return redirect()->route('login')->with('success', 'You have been logged out.');
+        return redirect()
+            ->route('login')
+            ->with('success', 'You have been logged out.');
     }
 }

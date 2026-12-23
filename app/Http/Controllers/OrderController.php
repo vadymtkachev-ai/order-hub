@@ -26,7 +26,13 @@ class OrderController extends Controller
             ->latest('ordered_at')
             ->paginate(25)->withQueryString();
 
-
         return view('orders.index', compact('orders', 'shopName', 'status'));
+    }
+
+    public function show(Order $order): View
+    {
+        $order->load('shop');
+
+        return view('orders.show', compact('order'));
     }
 }

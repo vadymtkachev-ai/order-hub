@@ -3,6 +3,10 @@
 @use(App\Enums\ShopStatus)
 @use(App\Models\Shop)
 
+@section('title')
+    Shops - @parent
+@endsection
+
 @section('content')
     <div class="flex items-center gap-4 justify-between mb-4">
         <h1 class="text-2xl font-bold">Shops</h1>

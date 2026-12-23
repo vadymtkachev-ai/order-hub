@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @use(App\Enums\OrderStatus)
+@use(App\Http\Controllers\OrderController)
 
 @push('scripts')
     @vite('resources/js/orders.js')
@@ -38,7 +39,9 @@
                 <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Shop Name</th>
                 <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Number</th>
                 <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Customer Name</th>
-                <th class="px-4 py-2 text-right text-sm font-semibold text-gray-600 bg-gray-100 whitespace-nowrap">Total</th>
+                <th class="px-4 py-2 text-right text-sm font-semibold text-gray-600 bg-gray-100 whitespace-nowrap">
+                    Total
+                </th>
                 <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Status</th>
                 <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Date</th>
             </tr>
@@ -49,10 +52,13 @@
                 <tr class="hover:bg-gray-50">
                     <td class="px-4 py-2 border-t border-gray-200">{{$orders->firstItem() + $loop->index}}</td>
                     <td class="px-4 py-2 border-t border-gray-200">{{$order->shop->name}}</td>
-                    <td class="px-4 py-2 border-t border-gray-200">{{$order->number}}</td>
+                    <td class="px-4 py-2 border-t border-gray-200">
+                        <a class="text-blue-700 hover:text-red-600" href="{{route('orders.show', $order)}}">{{$order->number}}</a>
+                    </td>
                     <td class="px-4 py-2 border-t border-gray-200">{{$order->customer_name}}</td>
                     <td class="px-4 py-2 border-t border-gray-200 text-right whitespace-nowrap">{{number_format($order->total, 2, '.', ' ')}}</td>
-                    <td class="px-4 py-2 border-t border-gray-200"><span class="{{$order->status->color()}}">{{$order->status->label()}}</span></td>
+                    <td class="px-4 py-2 border-t border-gray-200"><span
+                            class="{{$order->status->color()}}">{{$order->status->label()}}</span></td>
                     <td class="px-4 py-2 border-t border-gray-200">{{$order->ordered_at->format('d.m.Y H:i')}}</td>
                 </tr>
             @endforeach

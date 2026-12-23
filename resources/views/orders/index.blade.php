@@ -2,6 +2,10 @@
 
 @use(App\Enums\OrderStatus)
 
+@push('scripts')
+    @vite('resources/js/orders.js')
+@endpush
+
 @section('content')
     <h1 class="text-2xl font-bold mb-4">Orders</h1>
 

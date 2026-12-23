@@ -14,7 +14,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::resource('shops', ShopController::class)->except('show');
-    Route::resource('orders', OrderController::class)->only(['index', 'show']);
+    Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
     Route::post('/logout', [LoginController::class, 'destroy'])->name('login.destroy');
 });
 

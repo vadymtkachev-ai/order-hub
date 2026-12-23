@@ -8,7 +8,9 @@ use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\Shop;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -34,5 +36,16 @@ class OrderController extends Controller
         $order->load('shop');
 
         return view('orders.show', compact('order'));
+    }
+
+    public function update(Request $request, Order $order): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::enum(OrderStatus::class)],
+        ]);
+
+        $order->update($validated);
+
+        return redirect()->route('orders.show', $order)->with('success', 'Order status updated.');
     }
 }

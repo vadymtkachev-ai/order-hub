@@ -17,8 +17,24 @@
 @auth
     <nav class="bg-white border-b border-gray-200">
         <div class="max-w-6xl mx-auto px-4 py-3 flex gap-6 items-center">
-            <a href="{{ route('shops.index') }}" class="font-semibold hover:text-blue-600">Shops</a>
-            <a href="{{ route('orders.index') }}" class="font-semibold hover:text-blue-600">Orders</a>
+            <a href="{{ route('shops.index') }}"
+                @class([
+                     'font-semibold hover:text-blue-600',
+                     'text-red-600' => request()->routeIs('shops.*'),
+                 ])
+            >Shops</a>
+            <a href="{{ route('orders.index') }}"
+                @class([
+                         'font-semibold hover:text-blue-600',
+                         'text-red-600' => request()->routeIs('orders.*'),
+                     ])
+            >Orders</a>
+            <a href="{{route('users.index')}}"
+                @class([
+                         'font-semibold hover:text-blue-600',
+                         'text-red-600' => request()->routeIs('users.*'),
+                     ])
+            >Users</a>
             <span class="text-sm text-gray-600">User: {{ auth()->user()->name }}</span>
             <form method="POST" action="{{ route('login.destroy') }}">
                 @csrf

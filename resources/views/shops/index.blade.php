@@ -35,14 +35,13 @@
     <table class="w-full bg-white rounded shadow-sm">
         <thead>
         <tr>
-            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">#</th>
-            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Name</th>
-            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Url</th>
-            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 bg-gray-100">Status</th>
-            <th class="px-4 py-2 text-center text-sm font-semibold text-gray-600 bg-gray-100">Orders</th>
+            <x-th>#</x-th>
+            <x-th>Name</x-th>
+            <x-th>Url</x-th>
+            <x-th>Status</x-th>
+            <x-th align="center">Orders</x-th>
             @can('create', Shop::class)
-                <th class="px-4 py-2 text-center text-sm font-semibold text-gray-600 bg-gray-100" colspan="2">Actions
-                </th>
+                <x-th align="center" colspan="2">Actions</x-th>
             @endcan
         </tr>
         </thead>

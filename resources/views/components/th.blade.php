@@ -1,4 +1,4 @@
-@props(['align' => 'left'])
+@props(['align' => 'left', 'cols'])
 
 <th {{ $attributes->class([
     'px-4 py-2 text-sm font-semibold text-gray-600 bg-gray-100',

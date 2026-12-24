@@ -17,6 +17,7 @@
 @auth
     <nav class="bg-white border-b border-gray-200">
         <div class="max-w-6xl mx-auto px-4 py-3 flex gap-6 items-center">
+            <x-nav-link route="dashboard">Dashboard</x-nav-link>
             <x-nav-link route="shops">Shops</x-nav-link>
             <x-nav-link route="orders">Orders</x-nav-link>
             <x-nav-link route="users">Users</x-nav-link>

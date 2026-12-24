@@ -18,5 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
     Route::post('/logout', [LoginController::class, 'destroy'])->name('login.destroy');
     Route::resource('users', UserController::class)->only(['index']);
+    Route::view('/dashboard', 'dashboard')->name('dashboard.index');
 });
 

@@ -1,12 +1,11 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\Shop;
+use  Illuminate\Support\Facades\Gate;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,6 +39,8 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order): RedirectResponse
     {
+        Gate::authorize('update', $order);
+
         $validated = $request->validate([
             'status' => ['required', Rule::enum(OrderStatus::class)],
         ]);
